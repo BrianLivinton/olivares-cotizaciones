@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-gold: #93843F;
+  --color-brand-gold-deep: #8F7E36;
+  --color-brand-ivory: #FAF9F6;
+  --color-trend-up: #3D5A40;
+  --color-trend-down: #8A3B36;
+  --color-graphite: #66625A;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-height: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #000000;
+  }
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* ============================================================================
+   Full-Bleed Pure White Responsive Layout (Zero clipping, zero hollow gaps)
+   1) Mobile / small screens: fluid 1-column with comfortable scroll
+   2) Landscape desktop / TV (>= 960px): 2x2 editorial grid with min-height 100vh
+      and generous bottom padding so footer is NEVER cut off
+   3) Vertical ultrawide totem (portrait >= 768px & >= 1100px): 1-column full-height
+      balanced rhythm without dead voids
+   ============================================================================ */
+
+.signage-shell {
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  height: auto;
+  background-color: #ffffff;
+  color: #000000;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(16px, 3vw, 28px) clamp(20px, 4vw, 40px) clamp(24px, 3.6vh, 42px);
+  gap: clamp(18px, 2.8vw, 28px);
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.signage-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 3.8vw, 32px);
+}
+
+.signage-grid > * {
+  min-width: 0;
+}
+
+.signage-header {
+  gap: clamp(8px, 1.1vh, 16px);
+}
+
+.signage-header-top {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 1.2vh, 18px);
+}
+
+.signage-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 78vw;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+}
+
+.signage-header-meta {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+}
+
+@media (max-width: 520px) {
+  .signage-header-meta {
+    justify-content: center;
+    text-align: center;
+    gap: 4px 14px;
+  }
+}
+
+/* 2) Landscape Desktop / TV (1920x1080, 1440x900, 1280x720, etc.) */
+@media (min-width: 960px) and (orientation: landscape) {
+  .signage-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: clamp(10px, 1.4vh, 20px) clamp(28px, 3.6vw, 56px) clamp(14px, 1.9vh, 26px);
+    gap: clamp(10px, 1.35vh, 18px);
+  }
+
+  .signage-header {
+    gap: clamp(6px, 0.85vh, 12px);
+  }
+
+  .signage-header-top {
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(6px, 0.9vh, 12px);
+  }
+
+  .signage-logo {
+    height: clamp(54px, 7.8vh, 92px);
+    max-width: min(55vw, 560px);
+    width: auto;
+  }
+
+  .signage-header-meta {
+    width: 100%;
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .signage-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.06fr 0.94fr;
+    grid-template-rows: auto auto;
+    align-items: stretch;
+    column-gap: clamp(32px, 3.8vw, 68px);
+    row-gap: clamp(12px, 1.65vh, 24px);
+  }
+
+  /* Subtle central vertical antique-gold hairline between the 2 columns */
+  .signage-grid::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 53%;
+    width: 1px;
+    background-color: rgba(147, 132, 63, 0.24);
+    pointer-events: none;
+  }
+}
+
+/* 3) Vertical Totem (1080x2560 ultrawide rotated 90°, 1080x1920 portrait kiosk) */
+@media (orientation: portrait) and (min-width: 768px) and (min-height: 1100px) {
+  .signage-shell {
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding: clamp(28px, 2.4vh, 58px) clamp(38px, 5.4vw, 68px) clamp(32px, 2.8vh, 62px);
+    gap: clamp(22px, 2.2vh, 46px);
+  }
+
+  .signage-header {
+    gap: clamp(14px, 1.3vh, 24px);
+  }
+
+  .signage-header-top {
+    gap: clamp(16px, 1.6vh, 30px);
+  }
+
+  .signage-logo {
+    height: clamp(72px, 6.2vh, 145px);
+    max-width: min(74vw, 760px);
+    width: auto;
+  }
+
+  .signage-grid {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(24px, 2.4vh, 48px);
+  }
+}

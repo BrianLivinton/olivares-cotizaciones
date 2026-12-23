@@ -1,0 +1,8 @@
+{
+  "name": "OG Olivares Group — Cotizaciones Digital Signage",
+  "description": "Pantalla vertical de digital signage de alta joyería para OG Olivares Group con cotizaciones de dólar, oro internacional y metales preciosos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

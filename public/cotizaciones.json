@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "3.2",
+  "updatedAt": "2026-12-23T11:28:58-03:00",
+  "timezone": "America/Argentina/Buenos_Aires",
+  "dolarBlue": {
+    "label": "Dólar Blue",
+    "source": "Referencia Dólar Hoy",
+    "compra": 1685,
+    "venta": 1705,
+    "updatedAt": "2026-12-23T10:44:00-03:00",
+    "status": "fallback"
+  },
+  "oroInternacional": {
+    "label": "Oro Internacional",
+    "spotUsd": 3582.0,
+    "spotSource": "snapshot",
+    "spotSourceLabel": "Ref. XAUS",
+    "updated_at": "2026-12-23T11:28:58-03:00",
+    "dataStateStatus": "fresh",
+    "asOf": "2026-12-23T11:28:58-03:00",
+    "change_24h_abs": -17.39,
+    "change_24h_pct": -0.48,
+    "ytd_return_pct": -17.0,
+    "one_year_return_pct": -20.0,
+    "volatility_30d_pct": 31.1,
+    "marketMomentumSource": "snapshot",
+    "marketMomentumLabel": "Ref. XAUS · 23/12 11:28",
+    "marketMomentumUpdatedAt": "2026-12-23T11:28:58-03:00",
+    "status": "fallback"
+  },
+  "bancoCiudadOro": {
+    "label": "Banco Ciudad · Oro",
+    "source": "Subastas Online",
+    "updatedAt": "2026-12-23T10:44:00-03:00",
+    "status": "fallback",
+    "oroCompraPorGramo": {
+      "24K": 157890.75,
+      "18K": 110523.52,
+      "14K": 78945.37
+    },
+    "lingotesVenta": {
+      "1g": 201393.0,
+      "10g": 1975836.0,
+      "50g": 9862251.0
+    }
+  },
+  "olivaresGroup": {
+    "currency": "ARS",
+    "displayMode": "compra_venta",
+    "configured": true,
+    "source": "olivaresgroup.com",
+    "source_status": "Ref. web",
+    "updatedAt": "2026-12-23T11:28:58-03:00",
+    "status": "fallback",
+    "metales": {
+      "oro24k": {
+        "id": "oro24k",
+        "label": "Oro 24K",
+        "purity": "Ley 999.9",
+        "unit": "g",
+        "compra": 151000,
+        "venta": 163000
+      },
+      "oro18k": {
+        "id": "oro18k",
+        "label": "Oro 18K",
+        "purity": "Ley 750",
+        "unit": "g",
+        "compra": 106000,
+        "venta": 117000
+      },
+      "oro14k": {
+        "id": "oro14k",
+        "label": "Oro 14K",
+        "purity": "Ley 585",
+        "unit": "g",
+        "compra": 80000,
+        "venta": 91000
+      }
+    }
+  },
+  "sourcesStatus": {
+    "dolarBlue": {
+      "label": "Dólar Blue (dolarapi.com)",
+      "ok": true,
+      "state": "fallback",
+      "lastSuccessAt": "2026-12-23T10:44:00-03:00",
+      "lastCheckedAt": "2026-12-23T11:28:58-03:00",
+      "detail": "Snapshot inicial del 23/12/2026 10:44 hs."
+    },
+    "oroInternacional": {
+      "label": "Oro Internacional (XAUS Gold Data API)",
+      "ok": true,
+      "state": "fallback",
+      "lastSuccessAt": "2026-12-23T11:28:58-03:00",
+      "lastCheckedAt": "2026-12-23T11:28:58-03:00",
+      "detail": "Ref. XAUS · 23/12 11:28:58 (USD 3.582,00 · -0,48% · YTD -17,0% · 1a -20,0% · Vol 31,1%)."
+    },
+    "bancoCiudadOro": {
+      "label": "Banco Ciudad · Cotización Oro (Subastas Online)",
+      "ok": true,
+      "state": "fallback",
+      "lastSuccessAt": "2026-12-23T10:44:00-03:00",
+      "lastCheckedAt": "2026-12-23T11:28:58-03:00",
+      "detail": "Tabla de referencia 23/12/2026 (Oro 24K/18K/14K y Lingotes 1 g, 10 g y 50 g)."
+    },
+    "olivaresGroup": {
+      "label": "Olivares Group (olivaresgroup.com)",
+      "ok": true,
+      "state": "fallback",
+      "lastSuccessAt": "2026-12-23T11:28:58-03:00",
+      "lastCheckedAt": "2026-12-23T11:28:58-03:00",
+      "detail": "Ref. web inicial (24K 151k/163k · 18K 106k/117k · 14K 80k/91k)."
+    }
+  }
+}

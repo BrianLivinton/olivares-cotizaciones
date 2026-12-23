@@ -1,0 +1,68 @@
+name: Actualizar cotizaciones
+
+on:
+  schedule:
+    # Ejecución automática cada 5 minutos (UTC)
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "update-rates"
+  cancel-in-progress: false
+
+jobs:
+  update-rates:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - name: Clonar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar Python 3
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ejecutar script de actualización
+        env:
+          DOLAR_BLUE_API_URL: ${{ vars.DOLAR_BLUE_API_URL }}
+          XAUS_SPOT_API_URL: ${{ vars.XAUS_SPOT_API_URL }}
+          XAUS_INTRADAY_API_URL: ${{ vars.XAUS_INTRADAY_API_URL }}
+          XAUS_HISTORY_API_URL: ${{ vars.XAUS_HISTORY_API_URL }}
+          BANCO_CIUDAD_ORO_URL: ${{ vars.BANCO_CIUDAD_ORO_URL }}
+          BANCO_CIUDAD_ORO_API_URL: ${{ vars.BANCO_CIUDAD_ORO_API_URL }}
+          OLIVARES_PAGE_URL: ${{ vars.OLIVARES_PAGE_URL }}
+          OLIVARES_JSON_URL: ${{ vars.OLIVARES_JSON_URL }}
+          OLIVARES_OVERRIDE_MODE: ${{ vars.OLIVARES_OVERRIDE_MODE }}
+          OLIVARES_SHEETS_URL: ${{ vars.OLIVARES_SHEETS_URL }}
+        run: python3 scripts/update_rates.py
+
+      - name: Guardar cambios en cotizaciones.json
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet public/cotizaciones.json; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Sin cambios en public/cotizaciones.json"
+          else
+            git add public/cotizaciones.json
+            git commit -m "chore(rates): actualizar cotizaciones.json [skip ci]"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  redeploy-pages:
+    needs: update-rates
+    if: needs.update-rates.outputs.changed == 'true'
+    uses: ./.github/workflows/deploy-pages.yml
+    permissions:
+      contents: read
+      pages: write
+      id-token: write

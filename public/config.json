@@ -1,0 +1,59 @@
+{
+  "olivares_page_url": "https://www.olivaresgroup.com/",
+  "olivares_json_url": "",
+  "display": {
+    "refreshIntervalSeconds": 180,
+    "timezone": "America/Argentina/Buenos_Aires",
+    "olivaresDisplayMode": "compra_venta",
+    "olivaresCurrency": "ARS",
+    "disclaimer": "Valores de referencia sujetos a modificación sin previo aviso"
+  },
+  "liveApis": {
+    "dolarBlueUrl": "https://dolarapi.com/v1/dolares/blue",
+    "xausSpotUrl": "https://xaus.com/api/v1/spot?compact=1",
+    "xausIntradayUrl": "https://xaus.com/api/v1/intraday?symbol=xau&hours=24",
+    "xausHistoryUrl": "https://xaus.com/api/v1/history"
+  },
+  "automation": {
+    "requestTimeoutSeconds": 15,
+    "dolarBlue": {
+      "enabled": true,
+      "apiUrl": "https://dolarapi.com/v1/dolares/blue",
+      "sourceLabel": "Referencia Dólar Hoy"
+    },
+    "oroInternacional": {
+      "enabled": true,
+      "xausSpotUrl": "https://xaus.com/api/v1/spot?compact=1",
+      "xausIntradayUrl": "https://xaus.com/api/v1/intraday?symbol=xau&hours=24",
+      "xausHistoryUrl": "https://xaus.com/api/v1/history"
+    },
+    "bancoCiudadOro": {
+      "enabled": true,
+      "endpointUrl": "",
+      "webUrl": "https://subastas.bancociudad.com.ar",
+      "sourceLabel": "Subastas Online"
+    },
+    "olivaresGroup": {
+      "enabled": true,
+      "overrideMode": "olivares_web",
+      "googleSheetsCsvUrl": "",
+      "sourceLabel": "olivaresgroup.com"
+    }
+  },
+  "manualOlivaresPrices": {
+    "currency": "ARS",
+    "configured": false,
+    "oro24k": {
+      "compra": null,
+      "venta": null
+    },
+    "oro18k": {
+      "compra": null,
+      "venta": null
+    },
+    "oro14k": {
+      "compra": null,
+      "venta": null
+    }
+  }
+}
