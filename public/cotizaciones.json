@@ -1,31 +1,31 @@
 {
   "schemaVersion": "3.2",
-  "updatedAt": "2026-12-29T16:06:17-03:00",
+  "updatedAt": "2026-12-29T21:30:07-03:00",
   "timezone": "America/Argentina/Buenos_Aires",
   "dolarBlue": {
     "label": "Dólar Blue",
     "source": "Referencia Dólar Hoy",
     "compra": 1700.0,
     "venta": 1720.0,
-    "updatedAt": "2026-12-29T18:01:00.000Z",
+    "updatedAt": "2026-12-29T21:01:00.000Z",
     "status": "ok"
   },
   "oroInternacional": {
     "label": "Oro Internacional",
-    "spotUsd": 3543.47,
+    "spotUsd": 3544.8,
     "spotSource": "file",
     "spotSourceLabel": "XAUS · Archivo",
-    "updated_at": "2026-12-29T19:05:56.337Z",
+    "updated_at": "2026-12-30T00:29:56.349Z",
     "dataStateStatus": "fresh",
-    "asOf": "2026-12-29T19:05:54.000Z",
-    "change_24h_abs": -46.78,
-    "change_24h_pct": -1.3,
-    "ytd_return_pct": -17.9,
-    "one_year_return_pct": -18.0,
-    "volatility_30d_pct": 30.4,
+    "asOf": "2026-12-30T00:29:54.000Z",
+    "change_24h_abs": -59.19,
+    "change_24h_pct": -1.64,
+    "ytd_return_pct": -18.4,
+    "one_year_return_pct": -18.4,
+    "volatility_30d_pct": 30.5,
     "marketMomentumSource": "live",
-    "marketMomentumLabel": "XAUS · 16:05",
-    "marketMomentumUpdatedAt": "2026-12-29T19:05:54.000Z",
+    "marketMomentumLabel": "XAUS · 21:29",
+    "marketMomentumUpdatedAt": "2026-12-30T00:29:54.000Z",
     "status": "ok"
   },
   "bancoCiudadOro": {
@@ -50,7 +50,7 @@
     "configured": true,
     "source": "olivaresgroup.com",
     "source_status": "Web · En vivo",
-    "updatedAt": "2026-12-29T16:06:17-03:00",
+    "updatedAt": "2026-12-29T21:30:07-03:00",
     "status": "ok",
     "metales": {
       "oro24k": {
@@ -84,32 +84,32 @@
       "label": "Dólar Blue (dolarapi.com)",
       "ok": true,
       "state": "ok",
-      "lastSuccessAt": "2026-12-29T16:06:17-03:00",
-      "lastCheckedAt": "2026-12-29T16:06:17-03:00",
+      "lastSuccessAt": "2026-12-29T21:30:07-03:00",
+      "lastCheckedAt": "2026-12-29T21:30:07-03:00",
       "detail": "Actualizado desde dolarapi.com (Compra 1700 / Venta 1720)."
     },
     "oroInternacional": {
       "label": "Oro Internacional (XAUS Gold Data API)",
       "ok": true,
       "state": "ok",
-      "lastSuccessAt": "2026-12-29T16:06:17-03:00",
-      "lastCheckedAt": "2026-12-29T16:06:17-03:00",
-      "detail": "XAUS actualizado (USD 3543.47 · fresh · 24h -1.3% · YTD -17.9% · 1a -18.0% · Vol30d 30.4%)."
+      "lastSuccessAt": "2026-12-29T21:30:07-03:00",
+      "lastCheckedAt": "2026-12-29T21:30:07-03:00",
+      "detail": "XAUS actualizado (USD 3544.80 · fresh · 24h -1.64% · YTD -18.4% · 1a -18.4% · Vol30d 30.5%)."
     },
     "bancoCiudadOro": {
       "label": "Banco Ciudad · Cotización Oro (Subastas Online)",
       "ok": false,
       "state": "preserved_on_error",
       "lastSuccessAt": "2026-12-23T10:44:00-03:00",
-      "lastCheckedAt": "2026-12-29T16:06:17-03:00",
+      "lastCheckedAt": "2026-12-29T21:30:07-03:00",
       "detail": "Subastas Online no legible directamente (HTTP Error 403: Forbidden). Se conservaron los últimos valores válidos."
     },
     "olivaresGroup": {
       "label": "Olivares Group (olivaresgroup.com)",
       "ok": true,
       "state": "ok",
-      "lastSuccessAt": "2026-12-29T16:06:17-03:00",
-      "lastCheckedAt": "2026-12-29T16:06:17-03:00",
+      "lastSuccessAt": "2026-12-29T21:30:07-03:00",
+      "lastCheckedAt": "2026-12-29T21:30:07-03:00",
       "detail": "Extraído de https://www.olivaresgroup.com/ (24K 151000/163000 · 18K 106000/117000 · 14K 80000/91000)."
     }
   }
